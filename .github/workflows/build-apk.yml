@@ -23,10 +23,10 @@ jobs:
           cp assets/icon.png assets/splash.png
       - name: Install dependencies
         run: npm install
-      - name: Generate Android icons and splash assets
-        run: npx capacitor-assets generate --android
       - name: Add Android platform
         run: npx cap add android
+      - name: Generate Android icons and splash assets
+        run: npx capacitor-assets generate --android
       - name: Sync Capacitor
         run: npx cap sync android
       - name: Build debug APK
