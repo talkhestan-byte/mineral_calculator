@@ -10,7 +10,7 @@
     "ios:sync": "cap sync ios"
   },
   "dependencies": {
-    "@capacitor/android": "^7.4.3",
+    "@capacitor/android": "3.6.0",
     "@capacitor/core": "3.6.0",
     "@capacitor/ios": "3.6.0"
   },
