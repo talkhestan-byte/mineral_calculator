@@ -15,8 +15,16 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+      - name: Prepare app icon
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin
+          rsvg-convert -w 1024 -h 1024 assets/icon.svg -o assets/icon.png
+          cp assets/icon.png assets/splash.png
       - name: Install dependencies
         run: npm install
+      - name: Generate Android icons and splash assets
+        run: npx capacitor-assets generate --android
       - name: Add Android platform
         run: npx cap add android
       - name: Sync Capacitor
