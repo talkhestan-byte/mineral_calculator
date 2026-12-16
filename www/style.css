@@ -14,3 +14,11 @@ footer{line-height:2}
 
 /* Parameter guide diagrams */
 .diagram-wrap{margin:12px 0 18px}.diagram-wrap p{font-size:11px;font-weight:bold;color:#6b7d74}.diagram svg{overflow:visible}.diagram text{font-family:Tahoma,Arial,sans-serif}
+
+/* Approximation warnings and compacted ramp density */
+.disclaimer{margin-top:10px;padding:11px 13px;border:1px solid #efd9a8;border-radius:10px;background:#fff9eb;color:#765a2c;font-size:11px;line-height:2}
+.notice{line-height:2.1}
+.diagram svg{height:220px;max-width:520px}
+.tabs{flex-wrap:wrap}
+.tab{min-width:20%}
+@media(max-width:560px){.tab{min-width:calc(50% - 6px);font-size:11px}.diagram svg{height:205px}}
