@@ -1,1 +1,21 @@
-{"name":"mineral-calculator","version":"1.0.0","private":true,"description":"ماشین‌حساب آفلاین مصالح و دپو","scripts":{"android:add":"cap add android","android:sync":"cap sync android"},"dependencies":{"@capacitor/android":"^7.4.3","@capacitor/core":"^7.4.3"},"devDependencies":{"@capacitor/cli":"^7.4.3","@capacitor/assets":"^3.0.5"}}
+{
+  "name": "mineral-calculator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ماشین‌حساب آفلاین مصالح و دپو",
+  "scripts": {
+    "android:add": "cap add android",
+    "android:sync": "cap sync android",
+    "ios:add": "cap add ios",
+    "ios:sync": "cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "3.6.0",
+    "@capacitor/ios": "3.6.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "3.6.0",
+    "@capacitor/assets": "^3.0.5"
+  }
+}
