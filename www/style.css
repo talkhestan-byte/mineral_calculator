@@ -11,3 +11,6 @@ footer{line-height:2}
 .footer-brand{color:#806027;font-size:12px;font-weight:bold;margin-bottom:3px}
 .footer-note{font-size:10px;color:#a18a62;margin-top:3px}
 @media(max-width:560px){.sponsor-line{gap:5px 8px;padding:10px}.sponsor-line strong{font-size:12px}.sponsor-tag{border-right:0;padding-right:0;width:100%}.mine-name{font-size:11px}}
+
+/* Parameter guide diagrams */
+.diagram-wrap{margin:12px 0 18px}.diagram-wrap p{font-size:11px;font-weight:bold;color:#6b7d74}.diagram svg{overflow:visible}.diagram text{font-family:Tahoma,Arial,sans-serif}
