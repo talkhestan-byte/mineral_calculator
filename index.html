@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111111"><meta name="description" content="ماشین حساب محاسبات مصالح و دپوی معدن">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>ماشین‌حساب معدن | زرین ماسه همدان</title>
+<style>
+:root{color-scheme:dark;--bg:#101010;--panel:#1b1b1b;--panel2:#242424;--gold:#e8b923;--gold2:#ffd95c;--muted:#aaa;--line:#393939;--good:#a6d78b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#282313 0,#101010 48%);color:#f5f2e8;font-family:Tahoma,Arial,sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom)}
+header{max-width:760px;margin:0 auto;padding:24px 8px 14px;text-align:center}header .mark{font-size:30px;color:var(--gold2);text-shadow:0 0 16px #b58b25}h1{font-size:21px;margin:8px 0 5px;color:var(--gold2)}header p{font-size:12px;color:#c5b98d;margin:0}
+main{max-width:760px;margin:auto}.brandline{text-align:center;color:#8f8a78;font-size:11px;margin:4px 0 16px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.tab{border:1px solid #5b4b1d;background:#1b1a16;color:#e8d9a8;border-radius:12px;padding:12px 8px;font:inherit;font-size:13px}.tab.active{background:linear-gradient(135deg,#f5d45c,#a87908);color:#17130a;border-color:#ffe27b;font-weight:bold}
+.card{background:linear-gradient(145deg,#222,#171717);border:1px solid var(--line);border-radius:16px;padding:16px;margin:10px 0;box-shadow:0 8px 25px #0005}.card h2{font-size:15px;color:var(--gold2);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:12px;color:#d2c9ae}input,select{width:100%;min-width:0;background:#101010;border:1px solid #4b4638;color:#fff;border-radius:9px;padding:12px 10px;font:inherit;font-size:15px;outline:none}input:focus,select:focus{border-color:var(--gold)}.hint{font-size:10px;color:var(--muted);line-height:1.8}
+.actions{display:flex;gap:8px;margin-top:14px}.primary,.secondary{flex:1;border:0;border-radius:10px;padding:13px;font:inherit;font-weight:bold}.primary{background:linear-gradient(135deg,#ffe47a,#bc870c);color:#17130a}.secondary{background:#333;color:#eee;border:1px solid #555}
+.result{border:1px solid #8a6c1d;background:linear-gradient(140deg,#2c2616,#171717);border-radius:14px;padding:15px;margin-top:14px}.result .caption{color:#d8c68a;font-size:12px}.result strong{display:block;color:#ffdf65;font-size:26px;margin:7px 0;direction:ltr;text-align:right}.result small{color:#bdb6a1;line-height:1.9}
+.shape-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:14px}.shape{background:#121212;border:1px solid #48402b;color:#ddd;border-radius:10px;padding:10px 3px;font:inherit;font-size:11px}.shape.active{border-color:var(--gold);color:var(--gold2);background:#292313}
+.preview{height:125px;display:flex;align-items:center;justify-content:center;background:linear-gradient(#171717,#202020);border:1px dashed #50482e;border-radius:12px;margin:4px 0 14px}.preview svg{width:190px;height:110px;overflow:visible}.note{font-size:11px;color:#b8b09c;line-height:2;margin:12px 2px}.footer{text-align:center;color:#827b68;font-size:10px;padding:22px 4px}
+.hidden{display:none!important}.density-row{display:flex;gap:8px;align-items:end}.density-row .field{flex:1}
+@media(max-width:390px){.grid{gap:8px}.card{padding:12px}.shape{font-size:10px}input,select{padding:11px 7px}}
+</style></head>
+<body>
+<header><div class="mark">◆</div><h1>ماشین‌حساب محاسبات معدن</h1><p>تعاونی معدنی زرین ماسه همدان</p></header>
+<main><div class="brandline">نسخه تحت وب نصب‌شدنی · قابل استفاده آفلاین</div>
+<div class="tabs"><button class="tab active" data-tab="tonnage">محاسبه تناژ پیمانکار</button><button class="tab" data-tab="stock">حجم و وزن دپو</button></div>
+<section id="tonnage" class="card">
+<h2>محاسبه مصالح بر اساس ابعاد</h2>
+<div class="grid">
+<div class="field"><label>طول (متر)</label><input id="tLength" type="number" min="0" step="any" inputmode="decimal" placeholder="مثلاً 20"></div>
+<div class="field"><label>عرض (متر)</label><input id="tWidth" type="number" min="0" step="any" inputmode="decimal" placeholder="مثلاً 4"></div>
+<div class="field"><label>ضخامت / ارتفاع (متر)</label><input id="tHeight" type="number" min="0" step="any" inputmode="decimal" placeholder="مثلاً 0.25"></div>
+<div class="field"><label>نوع مصالح</label><select id="tMaterial"></select></div>
+<div class="field"><label>وزن مخصوص (تن بر مترمکعب)</label><input id="tDensity" type="number" min="0" step="0.01" value="1.61" inputmode="decimal"></div>
+<div class="field"><label>پرت مصالح (درصد)</label><input id="tWaste" type="number" min="0" max="100" step="any" value="0" inputmode="decimal"></div>
+</div><div class="actions"><button class="primary" id="calcT">محاسبه تناژ</button><button class="secondary" id="resetT">پاک کردن</button></div><div id="tResult" class="result hidden" aria-live="polite"></div>
+</section>
+<section id="stock" class="card hidden"><h2>انتخاب شکل دپو</h2>
+<div class="shape-picker"><button class="shape active" data-shape="cone">مخروط کامل</button><button class="shape" data-shape="frustum">مخروط ناقص</button><button class="shape" data-shape="ramp">دپوی شیب‌دار</button></div>
+<div class="preview" id="preview"></div>
+<div class="grid" id="stockFields"></div>
+<div class="grid" style="margin-top:11px"><div class="field"><label>نوع مصالح</label><select id="sMaterial"></select></div><div class="field"><label id="sDensityLabel">وزن مخصوص (تن بر مترمکعب)</label><input id="sDensity" type="number" min="0" step="0.01" value="1.61" inputmode="decimal"></div></div>
+<div class="actions"><button class="primary" id="calcS">محاسبه حجم و وزن</button><button class="secondary" id="resetS">پاک کردن</button></div><div id="sResult" class="result hidden" aria-live="polite"></div>
+<p class="note">در دپوی شیب‌دار، به دلیل تردد لودر و تراکم مصالح، وزن مخصوص متراکم‌شده را وارد کنید. شکل واقعی دپو ممکن است با مدل هندسی تفاوت داشته باشد.</p>
+</section>
+<p class="note">نتایج تقریبی هستند و به یکنواختی مصالح، شکل واقعی دپو، میزان تراکم و دقت اندازه‌گیری ابعاد بستگی دارند. برای محاسبات اجرایی، اندازه‌گیری میدانی ملاک نهایی است.</p>
+</main><div class="footer">ذخیره‌سازی اطلاعات در همین دستگاه انجام می‌شود.</div>
+<script>
+const materials=[["بیس سایز ۲۵",1.61],["بیس سایز ۳۷",1.63],["بیس دپوی باطله سایز ۲۵",1.60],["شن بادامی",1.38],["شن نخودی",1.36],["شن عدسی",1.34],["ماسه ۶-۰",1.56],["ماسه ۵-۰",1.57],["۵۰٪ شن نخودی + ماسه",1.47],["۵۰٪ شن بادامی + ماسه",1.48],["سایر / دستی",null]];
+const $=id=>document.getElementById(id);let shape="cone";
+function fillMaterials(id){$(id).innerHTML=materials.map((m,i)=>'<option value="'+i+'">'+m[0]+'</option>').join('');$(id).addEventListener('change',()=>{let d=materials[+$ (id).value][1];if(d!==null)$(id==='tMaterial'?'tDensity':'sDensity').value=d;save()})}
+fillMaterials('tMaterial');fillMaterials('sMaterial');
+function val(id){return Number($(id).value)}function fmt(n){return n.toLocaleString('fa-IR',{maximumFractionDigits:2})}
+function save(){let ids=['tLength','tWidth','tHeight','tMaterial','tDensity','tWaste','sMaterial','sDensity'];let o={};ids.forEach(id=>o[id]=$(id).value);document.querySelectorAll('#stockFields input').forEach(x=>o[x.id]=x.value);localStorage.setItem('mineralCalcPwa',JSON.stringify(o))}
+function restore(){try{let o=JSON.parse(localStorage.getItem('mineralCalcPwa')||'{}');Object.entries(o).forEach(([k,v])=>{if($(k))$(k).value=v})}catch(e){}}
+function result(id,html){$(id).innerHTML=html;$(id).classList.remove('hidden')}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));$('tonnage').classList.toggle('hidden',b.dataset.tab!=='tonnage');$('stock').classList.toggle('hidden',b.dataset.tab!=='stock')});
+$('calcT').onclick=()=>{let l=val('tLength'),w=val('tWidth'),h=val('tHeight'),d=val('tDensity'),p=val('tWaste');if([l,w,h,d,p].some(x=>!Number.isFinite(x)||x<0)||d===0||p>100){alert('لطفاً مقادیر معتبر وارد کنید.');return}let v=l*w*h,base=v*d,total=base*(1+p/100);result('tResult','<span class="caption">تناژ محاسبه‌شده با احتساب پرت</span><strong>'+fmt(total)+' تن</strong><small>حجم: '+fmt(v)+' مترمکعب<br>وزن بدون پرت: '+fmt(base)+' تن<br>پرت: '+fmt(total-base)+' تن<br>فرمول: طول × عرض × ضخامت × وزن مخصوص × (۱ + درصد پرت ÷ ۱۰۰)</small>');save()};
+$('resetT').onclick=()=>{['tLength','tWidth','tHeight'].forEach(x=>$(x).value='');$('tWaste').value='0';$('tMaterial').value='0';$('tDensity').value='1.61';$('tResult').classList.add('hidden');save()};
+const defs={cone:[['قطر قاعده (متر)','diameter'],['ارتفاع (متر)','height']],frustum:[['قطر پایین (متر)','bottom'],['قطر بالا (متر)','top'],['ارتفاع (متر)','height']],ramp:[['طول دپو (متر)','length'],['عرض دپو (متر)','width'],['بیشترین ارتفاع (متر)','height']]};
+function drawPreview(){let shapes={cone:'<path d="M95 12 L25 96 Q95 112 165 96 Z" fill="#c69a27" stroke="#ffe17a" stroke-width="2"/><ellipse cx="95" cy="96" rx="70" ry="15" fill="#9d7418" stroke="#ffe17a"/>',frustum:'<path d="M55 28 L25 96 Q95 112 165 96 L135 28 Z" fill="#c69a27" stroke="#ffe17a" stroke-width="2"/><ellipse cx="95" cy="28" rx="40" ry="9" fill="#dfb63e" stroke="#ffe17a"/><ellipse cx="95" cy="96" rx="70" ry="15" fill="#9d7418" stroke="#ffe17a"/>',ramp:'<path d="M20 95 L142 35 L170 95 Z" fill="#c69a27" stroke="#ffe17a" stroke-width="2"/><path d="M20 95 L170 95" stroke="#ffe17a" stroke-width="2"/>'};$('preview').innerHTML='<svg viewBox="0 0 190 120" role="img" aria-label="نمای شماتیک دپو">'+shapes[shape]+'</svg>'}
+function buildFields(){ $('stockFields').innerHTML=defs[shape].map(([label,id])=>'<div class="field"><label>'+label+'</label><input id="s_'+id+'" type="number" min="0" step="any" inputmode="decimal" placeholder="متر"></div>').join('');document.querySelectorAll('#stockFields input').forEach(x=>x.addEventListener('input',save));drawPreview();$('sDensityLabel').textContent=shape==='ramp'?'وزن مخصوص متراکم‌شده (تن بر مترمکعب)':'وزن مخصوص (تن بر مترمکعب)'}
+document.querySelectorAll('.shape').forEach(b=>b.onclick=()=>{document.querySelectorAll('.shape').forEach(x=>x.classList.toggle('active',x===b));shape=b.dataset.shape;buildFields();save()});
+$('calcS').onclick=()=>{let a,b,h,v;if(shape==='cone'){a=val('s_diameter');h=val('s_height');if(a<=0||h<=0)return alert('ابعاد دپو را وارد کنید.');v=Math.PI*Math.pow(a/2,2)*h/3}else if(shape==='frustum'){a=val('s_bottom');b=val('s_top');h=val('s_height');if(a<=0||b<0||h<=0)return alert('ابعاد دپو را وارد کنید.');v=Math.PI*h/12*(a*a+a*b+b*b)}else{a=val('s_length');b=val('s_width');h=val('s_height');if(a<=0||b<=0||h<=0)return alert('ابعاد دپو را وارد کنید.');v=a*b*h/2}let d=val('sDensity');if(d<=0)return alert('وزن مخصوص معتبر وارد کنید.');result('sResult','<span class="caption">نتیجه برآورد دپو</span><strong>'+fmt(v*d)+' تن</strong><small>حجم: '+fmt(v)+' مترمکعب<br>وزن مخصوص: '+fmt(d)+' تن بر مترمکعب<br>فرمول حجم: '+(shape==='cone'?'π × شعاع² × ارتفاع ÷ ۳':shape==='frustum'?'π × ارتفاع × (قطر پایین² + قطر پایین × قطر بالا + قطر بالا²) ÷ ۱۲':'طول × عرض × ارتفاع ÷ ۲')+'</small>');save()};
+$('resetS').onclick=()=>{document.querySelectorAll('#stockFields input').forEach(x=>x.value='');$('sMaterial').value='0';$('sDensity').value='1.61';$('sResult').classList.add('hidden');save()};
+document.querySelectorAll('input,select').forEach(x=>x.addEventListener('input',save));restore();buildFields();
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
